@@ -1,0 +1,24 @@
+/** FIND word outline — geometry from public FIND marketing mask SVG (letters only). */
+
+const LETTER_PATHS = [
+  'M836.06 1.01c77.3 0 139.94 62.69 139.94 140C976 218.33 913.35 281 836.06 281H702.61V1.01h133.45Zm-52.82 80.17v119.44h44.58a59.5 59.5 0 0 0 42.21-17.5 59.7 59.7 0 0 0-42.2-101.94h-44.59Z',
+  'M595.45 183.2V1h80.14v279.99H556.68l-73.33-152.93V281H403.2V1h110.33l81.92 182.2Z',
+  'M376.19 280.99h-141l61.26-140.29L235.2 1h141v279.99Z',
+  'M244.55 81.28H81.14v59.42h101.02v80.17H81.14v60.12H1V1h207.91l35.64 80.28Z',
+]
+
+export function FindOutlineLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 977 281"
+      fill="none"
+      aria-hidden
+    >
+      {LETTER_PATHS.map((d, i) => (
+        <path key={i} d={d} stroke="currentColor" strokeWidth={3} vectorEffect="non-scaling-stroke" />
+      ))}
+    </svg>
+  )
+}
