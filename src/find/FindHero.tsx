@@ -48,11 +48,7 @@ export function FindHero() {
     const ctx = gsap.context(() => {
       const intro = gsap.timeline({ paused: true })
       intro.fromTo(el, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6 }, 0)
-      intro.from(
-        splits,
-        { opacity: 0, yPercent: 105, duration: 2, stagger: 0.1, ease: 'expo.out' },
-        0,
-      )
+      intro.from(splits, { opacity: 0, y: 40, duration: 1.25, stagger: 0.07, ease: 'expo.out' }, 0)
       intro.from([textWrap.current, actions.current], { autoAlpha: 0, y: 40, duration: 1, stagger: 0.12 }, 0.4)
       intro.from(backImg.current, { scale: 1.1, duration: 5, ease: 'expo.out' }, 0)
       intro.from(cloudLeft.current, { yPercent: 50, duration: 3, ease: 'expo.out' }, 0)
@@ -115,6 +111,16 @@ export function FindHero() {
             <img src={`${BASE}/back.f53e9773.jpg`} alt="" draggable={false} decoding="async" />
           </div>
 
+          {/* Clouds sit *behind* the building in the paint order (see z-index + DOM order). */}
+          <div className="fd-hero__clouds" aria-hidden>
+            <div className="fd-hero__cloud" ref={cloudLeft}>
+              <img src={`${BASE}/cloud.c8800fa9.png`} alt="" decoding="async" />
+            </div>
+            <div className="fd-hero__cloud" ref={cloudRight}>
+              <img src={`${BASE}/cloud.c8800fa9.png`} alt="" decoding="async" />
+            </div>
+          </div>
+
           <div className="fd-hero__house" ref={houseOuter}>
             <img src={`${BASE}/house.8ed9b3db.png`} alt="" loading="eager" fetchPriority="high" decoding="async" />
           </div>
@@ -122,15 +128,6 @@ export function FindHero() {
           <div className="fd-hero__composite" ref={composite}>
             <div className="fd-hero__house" ref={houseMasked}>
               <img src={`${BASE}/house.8ed9b3db.png`} alt="" loading="eager" fetchPriority="high" decoding="async" />
-            </div>
-          </div>
-
-          <div className="fd-hero__clouds" aria-hidden>
-            <div className="fd-hero__cloud" ref={cloudLeft}>
-              <img src={`${BASE}/cloud.c8800fa9.png`} alt="" decoding="async" />
-            </div>
-            <div className="fd-hero__cloud" ref={cloudRight}>
-              <img src={`${BASE}/cloud.c8800fa9.png`} alt="" decoding="async" />
             </div>
           </div>
 
@@ -149,27 +146,23 @@ export function FindHero() {
 
         <div className="fd-hero__content" ref={content}>
           <div className="fd-hero__title">
-            <h1 id="hero-heading">
+            <h1 id="hero-heading" className="fd-hero__h1">
               {['Find', 'What', 'Moves', 'You'].map((word, wi) => (
-                <span key={word}>
-                  {wi ? ' ' : ''}
-                  <span className="fd-split">
-                    <span
-                      className="fd-split-inner"
-                      ref={(n) => {
-                        titleInners.current[wi] = n
-                      }}
-                    >
-                      {word}
-                    </span>
-                  </span>
+                <span
+                  key={word}
+                  className="fd-hero__h1w"
+                  ref={(n) => {
+                    titleInners.current[wi] = n
+                  }}
+                >
+                  {word}
                 </span>
               ))}
             </h1>
           </div>
           <p className="fd-hero__text" ref={textWrap}>
-            Expert agents. Real guidance.{' '}
-            <span className="em">A clear path to find what’s next.</span>
+            <strong className="fd-hero__lead">Expert agents. Real guidance.</strong>{' '}
+            <span className="fd-hero__trail">A clear path to find what’s next.</span>
           </p>
           <div className="fd-hero__actions" ref={actions}>
             <button type="button" className="fd-hero__cta">
